@@ -32,6 +32,7 @@
   letter-spacing: -.7px;
 }
 
+.brand-name { white-space: nowrap; }
 .brand-mark {
   display: grid;
   width: 38px;
@@ -123,20 +124,26 @@
   z-index: 20;
   top: 0;
   display: flex;
-  height: 72px;
+  min-height: 78px;
   align-items: center;
   justify-content: space-between;
-  padding: 0 38px;
+  gap: 20px;
+  padding: 10px 38px;
   border-bottom: 1px solid #eaedf4;
-  background: rgba(255, 255, 255, .92);
-  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 4px 18px rgba(32, 45, 74, .035);
+  backdrop-filter: blur(16px);
 }
 
 .breadcrumb, .topbar-actions { display: flex; align-items: center; }
-.breadcrumb { gap: 9px; color: #929baa; font-size: 12px; }
-.breadcrumb strong { color: #354158; }
-.topbar-actions { gap: 14px; }
-.today-label { color: #747f92; font-size: 11px; }
+.topbar-context { display: grid; gap: 5px; min-width: 0; }
+.topbar-app-name { display: flex; align-items: center; gap: 7px; color: #818a9b; font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.topbar-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #38a47b; box-shadow: 0 0 0 3px #eaf7f1; }
+.breadcrumb { gap: 8px; color: #929baa; font-size: 12px; }
+.breadcrumb strong { color: #303c56; font-weight: 800; }
+.topbar-actions { gap: 12px; }
+.today-pill { display: flex; min-height: 38px; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid #eceef4; border-radius: 10px; background: #fff; color: #667187; font-size: 11px; font-weight: 700; }
+.today-pill svg { color: #7770df; }
 
 .icon-button {
   display: inline-grid;
@@ -149,9 +156,12 @@
 
 .notification-button {
   position: relative;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #eceef4;
   border-radius: 10px;
+  background: #fff;
+  transition: .18s ease;
 }
 
 .notification-button:hover,
@@ -182,6 +192,11 @@
 
 .avatar-blue { width: 36px; height: 36px; background: #e8e9ff; color: #5145d8; font-size: 11px; }
 .avatar-navy { width: 34px; height: 34px; background: #e9edf5; color: #526179; font-size: 10px; }
+.topbar-profile { display: flex; align-items: center; gap: 9px; padding-left: 12px; border-left: 1px solid #eceef4; }
+.topbar-avatar { width: 38px; height: 38px; }
+.topbar-profile-copy { display: grid; gap: 3px; }
+.topbar-profile-copy strong { color: #354158; font-size: 11px; font-weight: 800; }
+.topbar-profile-copy span { color: #929baa; font-size: 9px; font-weight: 600; }
 .mobile-menu { display: none; }
 
 .dashboard-main {
@@ -283,6 +298,7 @@
 .stat-note { float: right; margin-top: 15px; color: #9da5b2; font-size: 9px; }
 
 .employees-panel {
+  scroll-margin-top: 96px;
   overflow: hidden;
   border: 1px solid #e7eaf1;
   border-radius: 13px;

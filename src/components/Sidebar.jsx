@@ -1,20 +1,30 @@
 import Icon from './Icon.jsx';
 
-export default function Sidebar({ isOpen, onClose }) {
+export default function Sidebar({ isOpen, onClose, activeSection, onNavigate }) {
   return (
     <>
       {isOpen && <button className="sidebar-backdrop" aria-label="Close navigation" onClick={onClose} />}
       <aside className={`sidebar${isOpen ? ' sidebar-open' : ''}`}>
-        <a className="brand" href="#" aria-label="PeopleDesk home" onClick={onClose}>
+        <a className="brand" href="#dashboard" aria-label="BMDU EmpSys home" onClick={() => onNavigate('dashboard')}>
           <span className="brand-mark"><Icon name="people" size={22} /></span>
-          <span>people<span className="brand-accent">desk</span></span>
+          <span className="brand-name">BMDU <span className="brand-accent">EmpSys</span></span>
         </a>
         <div className="sidebar-section-label">WORKSPACE</div>
-        <nav className="sidebar-nav" aria-label="Main navigation">
-          <a className="nav-link nav-link-active" href="#dashboard" onClick={onClose}>
+        <nav className="sidebar-nav" id="main-navigation" aria-label="Main navigation">
+          <a
+            className={`nav-link${activeSection === 'dashboard' ? ' nav-link-active' : ''}`}
+            href="#dashboard"
+            aria-current={activeSection === 'dashboard' ? 'page' : undefined}
+            onClick={() => onNavigate('dashboard')}
+          >
             <Icon name="grid" size={19} /><span>Overview</span>
           </a>
-          <a className="nav-link" href="#employees" onClick={onClose}>
+          <a
+            className={`nav-link${activeSection === 'employees' ? ' nav-link-active' : ''}`}
+            href="#employees"
+            aria-current={activeSection === 'employees' ? 'page' : undefined}
+            onClick={() => onNavigate('employees')}
+          >
             <Icon name="people" size={19} /><span>Employees</span>
           </a>
         </nav>

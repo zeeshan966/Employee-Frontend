@@ -36,6 +36,9 @@ export default function Dashboard() {
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState(
+    () => window.location.hash === '#employees' ? 'employees' : 'dashboard',
+  );
 
   const loadEmployees = useCallback(async () => {
     setLoading(true);
@@ -133,11 +136,25 @@ export default function Dashboard() {
     setModal({ type: 'edit', employee });
   }
 
+  function navigateToSection(section) {
+    setActiveSection(section);
+    setSidebarOpen(false);
+  }
+
   return (
     <div className="app-shell" id="dashboard">
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        activeSection={activeSection}
+        onNavigate={navigateToSection}
+      />
       <div className="main-column">
-        <Topbar onMenuClick={() => setSidebarOpen(true)} />
+        <Topbar
+          onMenuClick={() => setSidebarOpen((open) => !open)}
+          menuExpanded={sidebarOpen}
+          activeSection={activeSection}
+        />
         <main className="dashboard-main">
           <section className="page-heading">
             <div className="page-heading-copy"><div className="eyebrow">PEOPLE OPERATIONS</div><h1>Good morning, Jordan <span className="wave">✦</span></h1><p>Here’s what’s happening with your team today.</p></div>
@@ -177,7 +194,7 @@ export default function Dashboard() {
               <div className="clear-filters"><button className="text-button" onClick={() => { setSearch(''); setStatusFilter(''); setDepartmentFilter(''); }}>Clear all filters</button></div>
             )}
           </section>
-          <footer className="page-footer"><span>© {new Date().getFullYear()} PeopleDesk</span><span>People first, always.</span></footer>
+          <footer className="page-footer"><span>© {new Date().getFullYear()} BMDU EmpSys</span><span>People first, always.</span></footer>
         </main>
       </div>
       {modal?.type === 'create' || modal?.type === 'edit' ? <EmployeeFormModal employee={modal.type === 'edit' ? modal.employee : null} onClose={() => setModal(null)} onSubmit={handleSave} saving={saving} /> : null}
