@@ -118,7 +118,11 @@
   .form-field input, .form-field select { height: 40px; padding: 0 9px; font-size: 13px; }
   .modal-footer { margin: 18px -18px 0; padding: 13px 18px; }
   .form-required-note { display: none; }
-  .details-content { padding-right: 20px; padding-left: 20px; }
+  .details-content { padding: 22px 18px 18px; }
+  .details-heading { gap: 11px; padding-right: 40px; }
+  .details-avatar { width: 50px; height: 50px; font-size: 15px; }
+  .details-name h2 { font-size: 17px; }
+  .details-section { padding: 14px; }
   .toast { right: 16px; bottom: 16px; }
 }
 
@@ -134,6 +138,7 @@
   .form-grid { grid-template-columns: 1fr; }
   .form-field-wide { grid-column: auto; }
   .details-grid { grid-template-columns: 1fr; gap: 13px; }
+  .details-heading { flex-wrap: wrap; }
   .modal-buttons .button { padding: 0 10px; }
   .employee-table td:nth-child(4) { grid-column: 1 / -1; }
   .employee-table td:nth-child(5) { grid-column: 1 / -1; grid-row: auto; }
